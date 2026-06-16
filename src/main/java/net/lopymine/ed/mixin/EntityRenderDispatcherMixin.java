@@ -1,10 +1,10 @@
-package net.lopymine.ed.mixin.render;
+package net.lopymine.ed.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.lopymine.dl.thing.ThingMarks;
 import net.lopymine.ed.dithering.DitheringManager;
-import net.lopymine.ed.thing.ThingMarks;
-import net.lopymine.ed.utils.render.RenderStateWithUUID;
+import net.lopymine.ed.utils.RenderStateWithUUID;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -27,12 +27,15 @@ public class EntityRenderDispatcherMixin {
 		RenderStateWithUUID state = (RenderStateWithUUID) entityRenderState;
 		boolean bl = DitheringManager.shouldDither(entityRenderState.entityType, state.entityDithering$getUUID());
 		state.entityDithering$setUUID(null);
-		ThingMarks.ENTITY_SUBMITTING.get().setValue(bl);
+		ThingMarks.DITHERING_ENABLED.get().setValue(bl);
+		if (bl) {
+			DitheringManager.updateBuffer();
+		}
 	}
 
 	@Inject(at = @At("TAIL"), method = "submit")
 	private void markEntity2(EntityRenderState entityRenderState, CameraRenderState cameraRenderState, double d, double e, double f, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CallbackInfo ci) {
-		ThingMarks.ENTITY_SUBMITTING.get().setValue(false);
+		ThingMarks.DITHERING_ENABLED.get().setValue(false);
 	}
 
 }

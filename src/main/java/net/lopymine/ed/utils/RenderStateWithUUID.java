@@ -1,4 +1,4 @@
-package net.lopymine.ed.utils.render;
+package net.lopymine.ed.utils;
 
 import java.util.UUID;
 import org.jetbrains.annotations.Nullable;

@@ -5,17 +5,8 @@
 	"compatibilityLevel": "JAVA_${java}",
 	"mixins": [],
 	"client": [
-		"pipeline.RenderPipelineMixin",
-		"pipeline.RenderPipelineBuilderMixin",
-		"pipeline.RenderPipelineBuilderAccessor",
-		"gui.PlayerEntryMixin",
-		"render.EntityRenderDispatcherMixin",
-		"render.SubmitNodeCollectionMixin",
-		"render.RenderTypeMixin",
-		"render.BlockModelRenderStateMixin",
-		"render.LevelRendererMixin",
-		"render.EntityRenderStateMixin",
-		"render.GlDeviceMixin"
+		"EntityRenderDispatcherMixin",
+		"EntityRenderStateMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

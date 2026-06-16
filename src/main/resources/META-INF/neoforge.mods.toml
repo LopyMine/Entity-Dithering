@@ -9,7 +9,7 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 side="${neoforge_trick_side}"
 displayURL = "https://modrinth.com/mod/${github_mod_name}"
-logoFile = "../icon/old_icon_2.png"
+logoFile = "icon/icon.png"
 authors = "${mod_authors}"
 description = '''${mod_description}'''
 
@@ -33,5 +33,12 @@ side = "BOTH"
 modId = "mossylib"
 type = "required"
 versionRange = "[1.4.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "dithering_lib"
+type = "required"
+versionRange = "[1.0.0,)"
 ordering = "NONE"
 side = "BOTH"

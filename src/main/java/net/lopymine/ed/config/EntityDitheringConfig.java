@@ -7,7 +7,6 @@ import net.lopymine.mossylib.utils.*;
 import net.lopymine.ed.EntityDithering;
 import net.lopymine.ed.config.distance.DitheringDataConfig;
 import net.lopymine.ed.dithering.DitheringManager;
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,8 +14,6 @@ import org.slf4j.*;
 
 import com.mojang.serialization.*;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-
-import net.lopymine.ed.config.data.EntityData;
 
 import java.io.*;
 import java.util.*;
@@ -34,7 +31,6 @@ public class EntityDitheringConfig {
 	public static final Codec<EntityDitheringConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			option("mod_enabled", true, Codec.BOOL, EntityDitheringConfig::isModEnabled),
 			option("hide_entities", getStandardHideEntitiesSet(), Identifier.CODEC, EntityDitheringConfig::getHideEntities),
-			option("favorite_entities", new HashMap<>(), UUIDUtil.CODEC, EntityData.CODEC, EntityDitheringConfig::getFavoriteEntities),
 			option("dithering_data", DitheringDataConfig.getNewInstance(), DitheringDataConfig.CODEC, EntityDitheringConfig::getDitheringDataConfig)
 	).apply(instance, EntityDitheringConfig::new));
 
@@ -44,7 +40,6 @@ public class EntityDitheringConfig {
 
 	private boolean modEnabled;
 	private HashSet<Identifier> hideEntities;
-	private HashMap<UUID, EntityData> favoriteEntities;
 	private DitheringDataConfig ditheringDataConfig;
 
 	private static HashSet<Identifier> getStandardHideEntitiesSet() {
@@ -70,9 +65,7 @@ public class EntityDitheringConfig {
 	}
 
 	private static EntityDitheringConfig read() {
-		EntityDitheringConfig config = ConfigUtils.readConfig(CODEC, CONFIG_FILE, LOGGER);
-		DitheringManager.loadEntityTypes(config);
-		return config;
+		return ConfigUtils.readConfig(CODEC, CONFIG_FILE, LOGGER);
 	}
 
 	public void saveAsync() {

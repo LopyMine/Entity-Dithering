@@ -1,7 +1,10 @@
 package net.lopymine.ed.dithering;
 
 import java.util.*;
+import net.lopymine.dl.api.DitheringLibAPI;
+import net.lopymine.dl.dithering.DitheringData;
 import net.lopymine.ed.config.EntityDitheringConfig;
+import net.lopymine.ed.config.distance.DitheringDataConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder.Reference;
@@ -14,6 +17,21 @@ public class DitheringManager {
 
 	private static final Set<EntityType<?>> ENTITY_TYPES_WITH_DITHERING = new HashSet<>();
 	private static boolean MY_PLAYER = false;
+
+	private static final Set<Identifier> VANILLA_TARGETS = Set.of(
+			Identifier.fromNamespaceAndPath("minecraft", "core/entity"),
+			Identifier.fromNamespaceAndPath("minecraft", "core/item")
+	);
+
+	private static final Set<String> IRIS_TARGETS = Set.of("entities", "entities_translucent");
+
+	public static void register() {
+		DitheringLibAPI api = DitheringLibAPI.getInstance();
+		api.getVanillaTargets().addAll(VANILLA_TARGETS);
+		api.getIrisTargets().addAll(IRIS_TARGETS);
+
+		DitheringManager.loadEntityTypes(EntityDitheringConfig.getInstance());
+	}
 
 	public static void loadEntityTypes(EntityDitheringConfig config) {
 		ENTITY_TYPES_WITH_DITHERING.clear();
@@ -42,6 +60,17 @@ public class DitheringManager {
 			return false;
 		}
 		return true;
+	}
+
+	public static void updateBuffer() {
+		DitheringData data = DitheringLibAPI.getInstance().getData();
+		DitheringDataConfig config = EntityDitheringConfig.getInstance().getDitheringDataConfig();
+		data.setFar((float) config.getFar());
+		data.setNear((float) config.getNear());
+		data.setMinValue((float) config.getMinValue());
+		data.setFixedValue(1.0F);
+		data.setPixelSize((float) config.getPixelSize());
+		data.push();
 	}
 
 }

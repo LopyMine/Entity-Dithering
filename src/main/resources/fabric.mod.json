@@ -12,7 +12,7 @@
         "issues": "https://github.com/${github_author}/${github_mod_name}/issues"
     },
     "license": "${mod_license}",
-    "icon": "old_icon_2.png",
+    "icon": "icon/icon.png",
     "environment": "${fabric_trick_side}",
     "entrypoints": {
         "main": [
@@ -26,6 +26,7 @@
         ]
     },
     "depends": {
+	    "dithering_lib": "*",
 	    "mossylib": ">=${mossylib}",
         "fabricloader": ">=${fabric_loader}",
         "minecraft": ">=${minecraft}",

@@ -1,7 +1,7 @@
-package net.lopymine.ed.mixin.render;
+package net.lopymine.ed.mixin;
 
 import java.util.UUID;
-import net.lopymine.ed.utils.render.RenderStateWithUUID;
+import net.lopymine.ed.utils.RenderStateWithUUID;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.*;
