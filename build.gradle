@@ -35,7 +35,7 @@ repositories {
 }
 
 dependencies {
-	mossyImplementation("net.lopymine:dithering_lib:1.0.0-" + stonecutter.current.project)
+	mossyImplementation("net.lopymine:dithering_lib:1.1.0-" + stonecutter.current.project)
 }
 
 stonecutter {

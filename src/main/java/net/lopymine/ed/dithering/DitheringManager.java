@@ -23,7 +23,7 @@ public class DitheringManager {
 			Identifier.fromNamespaceAndPath("minecraft", "core/item")
 	);
 
-	private static final Set<String> IRIS_TARGETS = Set.of("entities", "entities_translucent");
+	private static final Set<String> IRIS_TARGETS = Set.of("entities", "entitiestrans");
 
 	public static void register() {
 		DitheringLibAPI api = DitheringLibAPI.getInstance();
