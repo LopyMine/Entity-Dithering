@@ -6,7 +6,9 @@
 	"mixins": [],
 	"client": [
 		"EntityRenderDispatcherMixin",
-		"EntityRenderStateMixin"
+		"EntityRenderStateMixin",
+		"GlCommandEncoderMixin",
+		"LevelRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

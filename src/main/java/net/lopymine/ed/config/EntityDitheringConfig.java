@@ -1,5 +1,6 @@
 package net.lopymine.ed.config;
 
+import java.util.Map.Entry;
 import lombok.*;
 import net.lopymine.ed.config.entity.*;
 import net.lopymine.mossylib.loader.MossyLoader;
@@ -7,7 +8,7 @@ import net.lopymine.mossylib.utils.*;
 import net.lopymine.ed.EntityDithering;
 import net.lopymine.ed.config.distance.DitheringDataConfig;
 import net.lopymine.ed.dithering.DitheringManager;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.*;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import org.slf4j.*;
@@ -30,6 +31,7 @@ public class EntityDitheringConfig {
 
 	public static final Codec<EntityDitheringConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			option("mod_enabled", true, Codec.BOOL, EntityDitheringConfig::isModEnabled),
+			option("culling_enabled", true, Codec.BOOL, EntityDitheringConfig::isCullingEnabled),
 			option("hide_entities", getStandardHideEntitiesSet(), Identifier.CODEC, EntityDitheringConfig::getHideEntities),
 			option("dithering_data", DitheringDataConfig.getNewInstance(), DitheringDataConfig.CODEC, EntityDitheringConfig::getDitheringDataConfig)
 	).apply(instance, EntityDitheringConfig::new));
@@ -39,12 +41,19 @@ public class EntityDitheringConfig {
 	private static EntityDitheringConfig INSTANCE;
 
 	private boolean modEnabled;
+	private boolean cullingEnabled;
 	private HashSet<Identifier> hideEntities;
 	private DitheringDataConfig ditheringDataConfig;
 
 	private static HashSet<Identifier> getStandardHideEntitiesSet() {
 		HashSet<Identifier> identifiers = new HashSet<>();
+		for (Entry<ResourceKey<EntityType<?>>, EntityType<?>> entry : BuiltInRegistries.ENTITY_TYPE.entrySet()) {
+			if (entry.getValue().isAllowedInPeaceful()) {
+				identifiers.add(entry.getKey().identifier());
+			}
+		}
 		identifiers.add(BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.PLAYER));
+		identifiers.add(MY_PLAYER.id());
 		return identifiers;
 	}
 

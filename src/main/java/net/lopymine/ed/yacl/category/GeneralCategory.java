@@ -21,6 +21,10 @@ public class GeneralCategory {
 				SimpleOption.<Boolean>startBuilder("mod_enabled")
 						.withBinding(defConfig.isModEnabled(), config::isModEnabled, config::setModEnabled, true)
 						.withController()
+						.withDescription(SimpleContent.NONE),
+				SimpleOption.<Boolean>startBuilder("culling_enabled")
+						.withBinding(defConfig.isCullingEnabled(), config::isCullingEnabled, config::setCullingEnabled, true)
+						.withController()
 						.withDescription(SimpleContent.NONE)
 		);
 	}

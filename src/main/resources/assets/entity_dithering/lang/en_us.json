@@ -9,6 +9,9 @@
 	"${mod_id}.modmenu.option.mod_enabled.name": "Mod Enabled",
 	"${mod_id}.modmenu.option.mod_enabled.description": "If enabled, nearest entities will be translucent; if disabled, won't.",
 
+	"${mod_id}.modmenu.option.culling_enabled.name": "Culling Enabled",
+	"${mod_id}.modmenu.option.culling_enabled.description": "If enabled, back faces of dithered entities are culled (not rendered); if disabled, they show through the dithering.",
+
 
 	"${mod_id}.modmenu.group.hiding.name": "§lHiding",
 	"${mod_id}.modmenu.group.hiding.description": "Settings that control the power of entities translucent.",
@@ -28,6 +31,9 @@
 
 	"${mod_id}.modmenu.category.entities.name": "§lEntities",
 
+
+	"${mod_id}.modmenu.option.show_all.name": "Show All",
+	"${mod_id}.modmenu.option.show_all.description": "Will disable hiding for all entities.",
 	"${mod_id}.modmenu.option.hide_all.name": "Hide All",
 	"${mod_id}.modmenu.option.hide_all.description": "Will enable hiding for all entities.",
 	"${mod_id}.modmenu.option.hide_peaceful.name": "Hide Peaceful",

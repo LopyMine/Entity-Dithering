@@ -43,6 +43,13 @@ public class EntitiesCategory {
 
 		Option<Boolean> yourselfOption = createEntityOption(defHideEntities, hideEntities, EntityDitheringConfig.MY_PLAYER, simpleCategory);
 
+		ButtonBuilder showAll = SimpleOption.startButtonBuilder("show_all", (screen, option) -> {
+			for (EntityOption o : entityOptions) {
+				o.option.requestSet(false);
+			}
+			yourselfOption.requestSet(false);
+		}).withDescription(SimpleContent.NONE);
+
 		ButtonBuilder hideAll = SimpleOption.startButtonBuilder("hide_all", (screen, option) -> {
 			for (EntityOption o : entityOptions) {
 				o.option.requestSet(true);
@@ -70,6 +77,7 @@ public class EntitiesCategory {
 
 		simpleCategory.options(LabelOption.create(Component.literal("")));
 
+		simpleCategory.options(showAll);
 		simpleCategory.options(hideAll);
 		simpleCategory.options(hidePeaceful);
 		simpleCategory.options(hideAggressive);
