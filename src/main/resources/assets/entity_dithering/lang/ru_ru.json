@@ -31,6 +31,7 @@
 
 	"${mod_id}.modmenu.category.entities.name": "§lСущности",
 
+
 	"${mod_id}.modmenu.option.show_all.name": "Показать всех",
 	"${mod_id}.modmenu.option.show_all.description": "Выключить скрывание всем мобам.",
 	"${mod_id}.modmenu.option.hide_all.name": "Скрыть всех",

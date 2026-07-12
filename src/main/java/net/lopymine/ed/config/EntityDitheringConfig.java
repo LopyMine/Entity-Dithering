@@ -9,7 +9,7 @@ import net.lopymine.ed.EntityDithering;
 import net.lopymine.ed.config.distance.DitheringDataConfig;
 import net.lopymine.ed.dithering.DitheringManager;
 import net.minecraft.resources.*;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import org.slf4j.*;
 
@@ -52,7 +52,11 @@ public class EntityDitheringConfig {
 				identifiers.add(entry.getKey().identifier());
 			}
 		}
+		//? if >=26.2 {
+		/*identifiers.add(BuiltInRegistries.ENTITY_TYPE.getKey(EntityTypes.PLAYER));
+		*///?} else {
 		identifiers.add(BuiltInRegistries.ENTITY_TYPE.getKey(EntityType.PLAYER));
+		 //?}
 		identifiers.add(MY_PLAYER.id());
 		return identifiers;
 	}

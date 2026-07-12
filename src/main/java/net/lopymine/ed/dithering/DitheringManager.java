@@ -18,6 +18,12 @@ public class DitheringManager {
 	private static final Set<EntityType<?>> ENTITY_TYPES_WITH_DITHERING = new HashSet<>();
 	private static boolean MY_PLAYER = false;
 
+	private static final Set<String> VANILLA_STRING_TARGETS = Set.of(
+			"core/rendertype_entity_*",
+			"core/rendertype_armor_*",
+			"core/rendertype_item_*"
+	);
+
 	private static final Set<Identifier> VANILLA_TARGETS = Set.of(
 			Identifier.fromNamespaceAndPath("minecraft", "core/entity"),
 			Identifier.fromNamespaceAndPath("minecraft", "core/item")
@@ -29,6 +35,9 @@ public class DitheringManager {
 		DitheringLibAPI api = DitheringLibAPI.getInstance();
 		api.getVanillaTargets().addAll(VANILLA_TARGETS);
 		api.getIrisTargets().addAll(IRIS_TARGETS);
+		//? if <=1.21.11 {
+		api.getVanillaStringTargets().addAll(VANILLA_STRING_TARGETS);
+		//?}
 
 		DitheringManager.loadEntityTypes(EntityDitheringConfig.getInstance());
 	}

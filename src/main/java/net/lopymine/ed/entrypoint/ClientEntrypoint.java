@@ -2,7 +2,7 @@ package net.lopymine.ed.entrypoint;
 
 //? if fabric {
 
-import net.fabricmc.api.ClientModInitializer;
+/*import net.fabricmc.api.ClientModInitializer;
 import net.lopymine.ed.client.EntityDitheringClient;
 
 public class ClientEntrypoint implements ClientModInitializer {
@@ -13,8 +13,8 @@ public class ClientEntrypoint implements ClientModInitializer {
 	}
 }
 
-//?} elif neoforge {
-/*import java.util.*;
+*///?} elif neoforge {
+import java.util.*;
 import net.lopymine.ed.EntityDithering;
 import net.lopymine.ed.client.EntityDitheringClient;
 import net.lopymine.ed.modmenu.ModMenuIntegration;
@@ -33,4 +33,4 @@ public class ClientEntrypoint {
 
 }
 
-*///?}
+//?}

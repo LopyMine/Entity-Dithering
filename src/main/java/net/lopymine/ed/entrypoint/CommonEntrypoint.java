@@ -1,7 +1,7 @@
 package net.lopymine.ed.entrypoint;
 
 //? if fabric {
-import net.lopymine.ed.EntityDithering;
+/*import net.lopymine.ed.EntityDithering;
 import net.fabricmc.api.ModInitializer;
 
 public class CommonEntrypoint implements ModInitializer {
@@ -12,9 +12,9 @@ public class CommonEntrypoint implements ModInitializer {
 	}
 }
 
-//?} elif neoforge {
+*///?} elif neoforge {
 
-/*import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.common.Mod;
 import net.lopymine.ed.EntityDithering;
 
 @Mod(EntityDithering.MOD_ID)
@@ -26,5 +26,5 @@ public class CommonEntrypoint {
 
 }
 
-*///?}
+//?}
 

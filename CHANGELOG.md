@@ -1,3 +1,1 @@
-- Improved mods compatibility
-- New config option: Backface culling
-- Reworked default config values
+- Fixed mixin for neoforge
